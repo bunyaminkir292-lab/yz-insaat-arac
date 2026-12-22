@@ -1,25 +1,87 @@
 # -*- coding: utf-8 -*-
 """
-SURE MODÜLÜ — SİZİN İŞİNİZ.
-
-Önce TALIMAT.md dosyasını okuyun (bu dosyayı bir yapay zekâ asistanına verebilirsiniz).
-Enerji modülünün modules/enerji/train.py dosyası tam bir örnektir; aynı iskeleti kullanın.
+SÜRE MODÜLÜ — Yapım Süresi Tahmini.
 
 Çalıştırma (depo klasöründen):   python modules/sure/train.py
-Üretmesi gereken dosyalar:        modules/sure/model/model.joblib ve meta.json
-Sonra test edin:                  python tools/test_modul.py sure
+Üretir:  modules/sure/model/model.joblib  ve  modules/sure/model/meta.json
+Test:    python tools/test_modul.py sure
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+import numpy as np
+from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
 from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
+
+# ============================================================================
+# PARAMETRELER — değiştirilebilir tüm ayarlar burada toplanmıştır.
+# ============================================================================
+PARAMETRELER = {
+    "ridge": {"alpha": 1.0},
+    "rastgele_orman": {"n_estimators": 200, "max_depth": 10, "min_samples_leaf": 2, "max_features": 1.0},
+    "gradient_boosting": {"n_estimators": 150, "learning_rate": 0.05, "max_depth": 3, "subsample": 0.8, "min_samples_leaf": 3},
+    "log_hedef_dene": True,  # Hedefin logaritmasını alan adaylar da denensin mi?
+}
 
 MODUL = "sure"
 X, y, gruplar = veri_yukle(MODUL)
 
-# TODO 1: sklearn Pipeline kurun (ön işleme + model).
-# TODO 2: taban_olc ve cv_olc ile en az iki adayı karşılaştırın.
-# TODO 3: en iyisini TÜM veriyle fit edin ve model_kaydet(...) ile kaydedin.
-raise NotImplementedError("Bu modül henüz yazılmadı. TALIMAT.md dosyasını okuyun.")
+# 1) Ön işleme: kategorik sütunlar için OneHotEncoder, sayısal sütunlar için StandardScaler.
+kategori = X.select_dtypes(exclude="number").columns.tolist()
+sayi = X.select_dtypes(include="number").columns.tolist()
+on_isleme = ColumnTransformer([
+    ("kategori", OneHotEncoder(handle_unknown="ignore"), kategori),
+    ("sayi", StandardScaler(), sayi),
+])
+
+# 2) Aday modeller
+adaylar = {
+    "Lineer": Pipeline([("on", on_isleme), ("model", LinearRegression())]),
+    "Ridge": Pipeline([("on", on_isleme), ("model", Ridge(**PARAMETRELER["ridge"]))]),
+    "Rastgele orman": Pipeline([("on", on_isleme), ("model", RandomForestRegressor(**PARAMETRELER["rastgele_orman"], random_state=0))]),
+    "Gradient Boosting": Pipeline([("on", on_isleme), ("model", GradientBoostingRegressor(**PARAMETRELER["gradient_boosting"], random_state=0))]),
+}
+if PARAMETRELER["log_hedef_dene"]:
+    adaylar["Lineer + log hedef"] = TransformedTargetRegressor(
+        regressor=Pipeline([("on", on_isleme), ("model", LinearRegression())]),
+        func=np.log, inverse_func=np.exp,
+    )
+    adaylar["Gradient Boosting + log hedef"] = TransformedTargetRegressor(
+        regressor=Pipeline([("on", on_isleme), ("model", GradientBoostingRegressor(**PARAMETRELER["gradient_boosting"], random_state=0))]),
+        func=np.log, inverse_func=np.exp,
+    )
+
+print("--- Taban ---")
+taban = taban_olc(MODUL, X, y, gruplar)
+sonuclar = {}
+for ad, model in adaylar.items():
+    print(f"--- {ad} ---")
+    sonuclar[ad] = cv_olc(MODUL, model, X, y, gruplar)
+
+# 3) En iyi CV R² değerine sahip adayı seç, TÜM veriyle eğit ve kaydet.
+secilen = max(sonuclar, key=lambda a: sonuclar[a]["r2"])
+print(f"\nSeçilen model: {secilen} (CV R² = {sonuclar[secilen]['r2']:.4f})")
+model = adaylar[secilen].fit(X, y)
+
+model_kaydet(
+    MODUL, model, X, y, cv=sonuclar[secilen], taban=taban,
+    algoritma=secilen,
+    parametreler={
+        "on_isleme": "OneHotEncoder + StandardScaler",
+        "hedef_donusumu": "log" if "log" in secilen else "yok",
+        "cv": "KFold(5, shuffle=True, random_state=42)",
+        **PARAMETRELER,
+    },
+    sinirlar=[
+        "Eğitim verisi 400 yapay proje içerir; gerçek şantiyelerde hava koşulları, ruhsat gecikmeleri ve tedarik sorunları süreyi uzatabilir.",
+        "Eğitim aralığının dışındaki çok büyük veya çok yüksek katlı projelerde tahmin hatası büyüyebilir.",
+        "Müteahhit kapasitesi, vardiya sayısı ve finansman akışı gibi tabloda yer almayan etkenler model tarafından görülmez.",
+    ],
+)

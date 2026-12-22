@@ -1,0 +1,119 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.3
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.5
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.8,
+      "max": 114.0,
+      "medyan": 29.9
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 31.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 20.4,
+      "max": 177.2,
+      "medyan": 89.1
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.8947368421052632,
+    "recall_pozitif": 0.8023255813953488,
+    "precision_pozitif": 0.8414634146341463
+  },
+  "taban": {
+    "accuracy": 0.6982456140350877,
+    "recall_pozitif": 0.0,
+    "precision_pozitif": 0.0
+  },
+  "algoritma": "Gradient Boosting",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "cv": "GroupKFold(5) - sondaj_no",
+    "lojistik": {
+      "C": 1.0,
+      "class_weight": null,
+      "max_iter": 1000
+    },
+    "lojistik_dengeli": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 1000
+    },
+    "rastgele_orman": {
+      "n_estimators": 250,
+      "max_depth": 8,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": null
+    },
+    "rastgele_orman_dengeli": {
+      "n_estimators": 250,
+      "max_depth": 8,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "gradient_boosting": {
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "subsample": 0.8
+    }
+  },
+  "n_egitim": 285,
+  "sinirlar": [
+    "Model yalnızca YASS altındaki kumlu tabakalardan oluşan yapay SPT verileriyle eğitilmiştir; kil, çakıl veya YASS üstü tabakalarda kullanılamaz.",
+    "Sismik büyüklük (Mw) veya ince dane plastisitesi gibi tabloda yer almayan geoteknik etkiler modele dahil değildir.",
+    "Sınır değerlere (FS ≈ 1.0) yakın tabakalarda yanlış alarm veya sıvılaşma riskini kaçırma olasılığı devam eder."
+  ],
+  "veri_ozeti": "8ee3cbfe7b51be927f730ea6dfc6735283da40a5902f63a9be424adf4263db6d",
+  "paket_no": 2022232055,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.12.10",
+  "tarih": "2026-12-22"
+}

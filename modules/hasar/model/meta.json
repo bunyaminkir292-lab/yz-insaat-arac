@@ -1,0 +1,137 @@
+{
+  "modul": "hasar",
+  "baslik": "Bina Hasar Seviyesi Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "hasar_seviyesi",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "yapi_turu",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Betonarme",
+        "Yığma",
+        "Çelik"
+      ],
+      "varsayilan": "Betonarme"
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 1.0,
+      "max": 12.0,
+      "medyan": 3.5
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 1970.0,
+      "max": 2022.0,
+      "medyan": 2003.0
+    },
+    {
+      "ad": "deprem_bolgesi",
+      "tip": "kategori",
+      "secenekler": [
+        "1. Derece",
+        "2. Derece",
+        "3. Derece"
+      ],
+      "varsayilan": "2. Derece"
+    },
+    {
+      "ad": "pga_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.045,
+      "max": 0.8,
+      "medyan": 0.2
+    },
+    {
+      "ad": "catl_yogunluk",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.02,
+      "max": 0.99,
+      "medyan": 0.391
+    },
+    {
+      "ad": "deformasyon_yuzde",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.07,
+      "max": 8.0,
+      "medyan": 0.845
+    },
+    {
+      "ad": "doseme_hasari",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 1.0,
+      "medyan": 0.0
+    },
+    {
+      "ad": "kolon_hasari",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 1.0,
+      "medyan": 0.0
+    }
+  ],
+  "siniflar": {
+    "0": "Hasarsız",
+    "1": "Hafif",
+    "2": "Orta",
+    "3": "Ağır",
+    "4": "Yıkık"
+  },
+  "cv": {
+    "accuracy": 0.85,
+    "bir_sinif_dogrulugu": 1.0
+  },
+  "taban": {
+    "accuracy": 0.38,
+    "bir_sinif_dogrulugu": 0.645
+  },
+  "algoritma": "Rastgele orman",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "cv": "StratifiedKFold(5, shuffle=True, random_state=42)",
+    "lojistik": {
+      "C": 1.0,
+      "class_weight": null,
+      "max_iter": 1000
+    },
+    "rastgele_orman": {
+      "n_estimators": 200,
+      "max_depth": 10,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": null
+    },
+    "gradient_boosting": {
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "subsample": 0.8
+    }
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisi 400 yapay bina içerir; komşu hasar sınıfları (ör. Orta ile Ağır) arasındaki sınırda yanılma olasılığı daha yüksektir.",
+    "Yüksek hasar sınıflarında (Ağır/Yıkık) örnek sayısı azsa model bu sınıfları bir alt sınıfa kaydırabilir.",
+    "Yalnızca tabloda yer alan değerlere bakar; taşıyıcı sistem düzensizlikleri, malzeme kalitesi ve zemin-yapı etkileşimi modelde yoktur."
+  ],
+  "veri_ozeti": "3182c518252534e460f102dd9ad2c91d964e931f8c129fd49d2e89fc888e6958",
+  "paket_no": 2022232055,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.12.10",
+  "tarih": "2026-12-22"
+}
