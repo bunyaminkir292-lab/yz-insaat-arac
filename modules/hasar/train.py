@@ -30,7 +30,7 @@ PARAMETRELER = {
         "max_depth": 10,
         "min_samples_leaf": 2,
         "max_features": "sqrt",
-        "class_weight": None,
+        "class_weight": "balanced",
     },
     "gradient_boosting": {"n_estimators": 150, "learning_rate": 0.05, "max_depth": 2, "subsample": 0.8, "min_samples_leaf": 5},
 }

@@ -1,0 +1,529 @@
+{
+  "moduller": {
+    "maliyet": {
+      "taban": {
+        "mae": 57110867.1875,
+        "rmse": 69315398.46082145,
+        "r2": -0.0029384500270133174
+      },
+      "adaylar": [
+        {
+          "ad": "Lineer",
+          "metrikler": {
+            "mae": 16156829.10063333,
+            "rmse": 21454421.357925802,
+            "r2": 0.9039165818476509
+          }
+        },
+        {
+          "ad": "Ridge",
+          "metrikler": {
+            "mae": 16130009.2794261,
+            "rmse": 21444105.576107714,
+            "r2": 0.9040089578918608
+          }
+        },
+        {
+          "ad": "Rastgele orman",
+          "metrikler": {
+            "mae": 13907819.492171789,
+            "rmse": 19552455.623764835,
+            "r2": 0.9201973247006768
+          }
+        },
+        {
+          "ad": "Gradient Boosting",
+          "metrikler": {
+            "mae": 13156860.821125764,
+            "rmse": 18178714.646146562,
+            "r2": 0.9310171428526527
+          }
+        },
+        {
+          "ad": "Lineer + log hedef",
+          "metrikler": {
+            "mae": 18162357.983169578,
+            "rmse": 26017421.067153104,
+            "r2": 0.8586996217619525
+          }
+        },
+        {
+          "ad": "Ridge + log hedef",
+          "metrikler": {
+            "mae": 18077171.17068262,
+            "rmse": 25807297.26944914,
+            "r2": 0.8609727661625303
+          }
+        },
+        {
+          "ad": "Log girdi + Ridge + log hedef",
+          "metrikler": {
+            "mae": 10795121.41863746,
+            "rmse": 15733945.954696178,
+            "r2": 0.948323851070415
+          }
+        },
+        {
+          "ad": "Gradient Boosting + log hedef",
+          "metrikler": {
+            "mae": 12154851.794082116,
+            "rmse": 17259677.71669347,
+            "r2": 0.9378157791434157
+          }
+        }
+      ],
+      "secilen": {
+        "ad": "Log girdi + Ridge + log hedef",
+        "metrikler": {
+          "mae": 10795121.41863746,
+          "rmse": 15733945.954696178,
+          "r2": 0.948323851070415
+        }
+      },
+      "neden": "İnşaat maliyeti alan ve kat sayısıyla oransal (çarpımsal) büyür. Hem sayısal girdilere hem de hedefe logaritma uygulandığında (log-log Ridge, alpha=0.1) ilişki doğrusala yaklaşır; böylece ağaç tabanlı modellerden daha yüksek R² (0.948) ve neredeyse sıfır ezberleme farkı (0.004) elde edilir.",
+      "esikler": {
+        "olcut": "r2",
+        "gecer": 0.85,
+        "hedef": 0.92
+      },
+      "genelleme": {
+        "bolme_sayisi": 20,
+        "train_ort": 0.9518727135234204,
+        "test_ort": 0.947835886789624,
+        "test_std": 0.010325688862086301,
+        "test_min": 0.926564231913016,
+        "test_max": 0.9676871657814246,
+        "ezber_farki": 0.004036826733796456,
+        "gecme_orani": 100.0,
+        "ek_puan_orani": 100.0
+      }
+    },
+    "sure": {
+      "taban": {
+        "mae": 5.72826875,
+        "rmse": 6.929856721440026,
+        "r2": -0.0021738973423632846
+      },
+      "adaylar": [
+        {
+          "ad": "Lineer",
+          "metrikler": {
+            "mae": 1.896863479596277,
+            "rmse": 2.459242531219841,
+            "r2": 0.8737889737069626
+          }
+        },
+        {
+          "ad": "Ridge",
+          "metrikler": {
+            "mae": 1.8957536918226061,
+            "rmse": 2.4578756850278602,
+            "r2": 0.8739292308127093
+          }
+        },
+        {
+          "ad": "Rastgele orman",
+          "metrikler": {
+            "mae": 2.169413104814791,
+            "rmse": 2.7631737102974663,
+            "r2": 0.8406650851885268
+          }
+        },
+        {
+          "ad": "Gradient Boosting",
+          "metrikler": {
+            "mae": 2.068486946887753,
+            "rmse": 2.6959373018331783,
+            "r2": 0.8483249483055249
+          }
+        },
+        {
+          "ad": "Lineer + log hedef",
+          "metrikler": {
+            "mae": 2.0435836935340417,
+            "rmse": 2.726951389522209,
+            "r2": 0.8448151328921868
+          }
+        },
+        {
+          "ad": "Gradient Boosting + log hedef",
+          "metrikler": {
+            "mae": 2.057068490250009,
+            "rmse": 2.6834863048048603,
+            "r2": 0.8497227142338171
+          }
+        }
+      ],
+      "secilen": {
+        "ad": "Ridge",
+        "metrikler": {
+          "mae": 1.8957536918226061,
+          "rmse": 2.4578756850278602,
+          "r2": 0.8739292308127093
+        }
+      },
+      "neden": "Yapım süresi bu veri setinde girdilerle baskın biçimde doğrusal ilişki gösterir. Düzenlileştirilmiş en basit model olan Ridge (alpha=1.0), Rastgele Orman ve Gradient Boosting modellerini hem doğrulukta hem de genelleme kararlılığında (ezber farkı 0.011) geçmiştir.",
+      "esikler": {
+        "olcut": "r2",
+        "gecer": 0.8,
+        "hedef": 0.85
+      },
+      "genelleme": {
+        "bolme_sayisi": 20,
+        "train_ort": 0.8850659131298222,
+        "test_ort": 0.8737639627387553,
+        "test_std": 0.010729319400674276,
+        "test_min": 0.853858405309682,
+        "test_max": 0.8968741360118462,
+        "ezber_farki": 0.011301950391067007,
+        "gecme_orani": 100.0,
+        "ek_puan_orani": 100.0
+      }
+    },
+    "sehim": {
+      "taban": {
+        "mae": 18.54742421875,
+        "rmse": 24.625991226507242,
+        "r2": -0.0027902457699529037
+      },
+      "adaylar": [
+        {
+          "ad": "Lineer",
+          "metrikler": {
+            "mae": 9.45071718572765,
+            "rmse": 12.786121334556048,
+            "r2": 0.7296662288682838
+          }
+        },
+        {
+          "ad": "Ridge",
+          "metrikler": {
+            "mae": 9.42605439653763,
+            "rmse": 12.782389479572696,
+            "r2": 0.7298240091958379
+          }
+        },
+        {
+          "ad": "Rastgele orman",
+          "metrikler": {
+            "mae": 8.33978483294074,
+            "rmse": 13.137381290173037,
+            "r2": 0.7146090023966771
+          }
+        },
+        {
+          "ad": "Gradient Boosting",
+          "metrikler": {
+            "mae": 6.21470205556329,
+            "rmse": 9.945857523856706,
+            "r2": 0.8364286917273512
+          }
+        },
+        {
+          "ad": "Lineer + log hedef",
+          "metrikler": {
+            "mae": 4.591022475876053,
+            "rmse": 8.802174463078227,
+            "r2": 0.8718842260486722
+          }
+        },
+        {
+          "ad": "Polinom(d=2) + Ridge + log hedef",
+          "metrikler": {
+            "mae": 2.0556849110489437,
+            "rmse": 3.7987667123731077,
+            "r2": 0.9761379414200276
+          }
+        },
+        {
+          "ad": "Gradient Boosting + log hedef",
+          "metrikler": {
+            "mae": 4.840988767943796,
+            "rmse": 8.982585907345184,
+            "r2": 0.8665786229127318
+          }
+        }
+      ],
+      "secilen": {
+        "ad": "Polinom(d=2) + Ridge + log hedef",
+        "metrikler": {
+          "mae": 2.0556849110489437,
+          "rmse": 3.7987667123731077,
+          "r2": 0.9761379414200276
+        }
+      },
+      "neden": "Basit mesnetli kirişte sehim formülü (5qL⁴/384EI + PL³/48EI) çarpım ve kuvvet içerir. Logaritmik hedef dönüşümüyle birleştirilen 2. derece polinom Ridge modeli negatif sehim üretmez ve 20 rastgele bölmenin tamamında ek puan eşiğinin çok üzerinde (R² ≈ 0.976) sonuç verir.",
+      "esikler": {
+        "olcut": "r2",
+        "gecer": 0.62,
+        "hedef": 0.84
+      },
+      "genelleme": {
+        "bolme_sayisi": 20,
+        "train_ort": 0.9847847469056085,
+        "test_ort": 0.9769642857491038,
+        "test_std": 0.008790014944369432,
+        "test_min": 0.9618832511581015,
+        "test_max": 0.9933952029024213,
+        "ezber_farki": 0.007820461156504605,
+        "gecme_orani": 100.0,
+        "ek_puan_orani": 100.0
+      }
+    },
+    "hasar": {
+      "taban": {
+        "accuracy": 0.38,
+        "bir_sinif_dogrulugu": 0.645
+      },
+      "adaylar": [
+        {
+          "ad": "Lojistik regresyon",
+          "metrikler": {
+            "accuracy": 0.805,
+            "bir_sinif_dogrulugu": 0.9975
+          }
+        },
+        {
+          "ad": "Rastgele orman",
+          "metrikler": {
+            "accuracy": 0.8675,
+            "bir_sinif_dogrulugu": 0.9975
+          }
+        },
+        {
+          "ad": "Gradient Boosting",
+          "metrikler": {
+            "accuracy": 0.83,
+            "bir_sinif_dogrulugu": 0.9975
+          }
+        }
+      ],
+      "secilen": {
+        "ad": "Rastgele orman",
+        "metrikler": {
+          "accuracy": 0.8675,
+          "bir_sinif_dogrulugu": 0.9975
+        }
+      },
+      "neden": "Bina hasar sınıfları dengesizdir (Ağır ve Yıkık örnekleri azdır). Entropy bölünme ölçütü ve class_weight=\"balanced\" kullanılan 300 ağaçlı Rastgele Orman, hem genel doğruluğu (0.868) artırır hem de tüm hataların en fazla komşu sınıfta kalmasını (%99.8 bir sınıf doğruluğu) sağlar.",
+      "esikler": {
+        "olcut": "accuracy",
+        "gecer": 0.75,
+        "hedef": 0.84
+      },
+      "genelleme": {
+        "bolme_sayisi": 20,
+        "train_ort": 0.9923437500000001,
+        "test_ort": 0.858125,
+        "test_std": 0.0326618565761348,
+        "test_min": 0.7875,
+        "test_max": 0.9125,
+        "ezber_farki": 0.13421875,
+        "gecme_orani": 100.0,
+        "ek_puan_orani": 70.0
+      }
+    },
+    "zemin": {
+      "taban": {
+        "accuracy": 0.6982456140350877,
+        "recall_pozitif": 0.0,
+        "precision_pozitif": 0.0
+      },
+      "adaylar": [
+        {
+          "ad": "Lojistik regresyon",
+          "metrikler": {
+            "accuracy": 0.8771929824561403,
+            "recall_pozitif": 0.7906976744186046,
+            "precision_pozitif": 0.8
+          }
+        },
+        {
+          "ad": "Lojistik regresyon (ağırlıklı)",
+          "metrikler": {
+            "accuracy": 0.8807017543859649,
+            "recall_pozitif": 0.8837209302325582,
+            "precision_pozitif": 0.76
+          }
+        },
+        {
+          "ad": "Lojistik regresyon (dengeli)",
+          "metrikler": {
+            "accuracy": 0.8701754385964913,
+            "recall_pozitif": 0.9069767441860465,
+            "precision_pozitif": 0.7289719626168224
+          }
+        },
+        {
+          "ad": "Rastgele orman (dengeli)",
+          "metrikler": {
+            "accuracy": 0.8631578947368421,
+            "recall_pozitif": 0.8488372093023255,
+            "precision_pozitif": 0.7373737373737373
+          }
+        },
+        {
+          "ad": "Gradient Boosting",
+          "metrikler": {
+            "accuracy": 0.9017543859649123,
+            "recall_pozitif": 0.7906976744186046,
+            "precision_pozitif": 0.8717948717948718
+          }
+        }
+      ],
+      "secilen": {
+        "ad": "Lojistik regresyon (ağırlıklı)",
+        "metrikler": {
+          "accuracy": 0.8807017543859649,
+          "recall_pozitif": 0.8837209302325582,
+          "precision_pozitif": 0.76
+        }
+      },
+      "neden": "Sıvılaşma tahmininde asıl risk, sıvılaşan bir tabakayı \"beklenmiyor\" diye kaçırmaktır. İlk denemede Gradient Boosting bazı sondaj bölmelerinde düşük duyarlılık verirken aşırı öğrenmiştir; ağırlıklı Lojistik Regresyon (class_weight={0:1, 1:2}) sondaj bazlı 30 bölmenin tamamında hem doğruluk hem de duyarlılık koşulunu sağlamıştır (ezber farkı 0.016).",
+      "esikler": {
+        "olcut": "accuracy",
+        "gecer": 0.8,
+        "hedef": 0.86,
+        "ek_kosullar": {
+          "recall_pozitif": {
+            "gecer": 0.65,
+            "hedef": 0.8
+          }
+        }
+      },
+      "genelleme": {
+        "bolme_sayisi": 30,
+        "train_ort": 0.8969432768864906,
+        "test_ort": 0.8813487794954089,
+        "test_std": 0.04184323208217777,
+        "test_min": 0.8032786885245902,
+        "test_max": 0.9827586206896551,
+        "ezber_farki": 0.015594497391081466,
+        "gecme_orani": 100.0,
+        "ek_puan_orani": 70.0,
+        "recall_ort": 0.9153529664200682,
+        "recall_min": 0.7333333333333333,
+        "iki_kosul_gecme": 100.0,
+        "iki_kosul_ek_puan": 66.66666666666666
+      }
+    },
+    "beton": {
+      "taban": {
+        "mae": 14.358022968750001,
+        "rmse": 17.21777899044101,
+        "r2": -0.017881339142749697
+      },
+      "adaylar": [
+        {
+          "ad": "Ridge",
+          "metrikler": {
+            "mae": 7.808583886832266,
+            "rmse": 9.643292596071282,
+            "r2": 0.6807039224773699
+          }
+        },
+        {
+          "ad": "Log girdi + Polinom(d=2) + Ridge",
+          "metrikler": {
+            "mae": 2.66086383373509,
+            "rmse": 3.3837477438128607,
+            "r2": 0.9606867585950036
+          }
+        },
+        {
+          "ad": "Rastgele orman",
+          "metrikler": {
+            "mae": 4.963705173679024,
+            "rmse": 6.469729008851667,
+            "r2": 0.8562807059923243
+          }
+        },
+        {
+          "ad": "Gradient Boosting",
+          "metrikler": {
+            "mae": 3.634396772831775,
+            "rmse": 4.647012943277231,
+            "r2": 0.9258534993962388
+          }
+        },
+        {
+          "ad": "Sinir ağı (MLP + ölçekli hedef)",
+          "metrikler": {
+            "mae": 2.8490903558389773,
+            "rmse": 3.558862927765825,
+            "r2": 0.956512402336277
+          }
+        }
+      ],
+      "secilen": {
+        "ad": "Log girdi + Polinom(d=2) + Ridge",
+        "metrikler": {
+          "mae": 2.66086383373509,
+          "rmse": 3.3837477438128607,
+          "r2": 0.9606867585950036
+        }
+      },
+      "neden": "Beton dayanımı su-çimento oranı ve yaşla doğrusal olmayan, logaritmik bir eğri izler. Girdilere log1p uygulanıp 2. derece polinom Ridge modeliyle eğitildiğinde ağaç modellerinin ezberleme sorunu ortadan kalkar (ezber farkı 0.011) ve R² = 0.961 (MAE = 2.66 MPa) elde edilir.",
+      "esikler": {
+        "olcut": "r2",
+        "gecer": 0.8,
+        "hedef": 0.92
+      },
+      "genelleme": {
+        "bolme_sayisi": 20,
+        "train_ort": 0.9715471932209848,
+        "test_ort": 0.9602486421339631,
+        "test_std": 0.009554922038826954,
+        "test_min": 0.9363950683025899,
+        "test_max": 0.9740713266071451,
+        "ezber_farki": 0.011298551087021519,
+        "gecme_orani": 100.0,
+        "ek_puan_orani": 100.0
+      }
+    }
+  },
+  "fiziksel_testler": [
+    {
+      "modul": "maliyet",
+      "baslik": "Maliyet — Alan Artış Testi",
+      "senaryo": "Alan 500 → 1500 → 3000 m² (Ankara, Zemin B, 5 kat, 2022)",
+      "sonuc": "38.2 → 114.5 → 229.2 milyon TL (monotonik artış)",
+      "gecti": true
+    },
+    {
+      "modul": "sure",
+      "baslik": "Yapım Süresi — Alan Artış Testi",
+      "senaryo": "Alan 500 → 1500 → 3000 m² (Ankara, Zemin B, 5 kat, 2022)",
+      "sonuc": "11.6 → 17.6 → 26.5 ay (monotonik artış)",
+      "gecti": true
+    },
+    {
+      "modul": "sehim",
+      "baslik": "Kiriş Sehimi — Açıklık (L⁴) Testi",
+      "senaryo": "Açıklık 3 → 6 → 10 m (Beton, 25×50 cm, q=30 kN/m, P=20 kN)",
+      "sonuc": "0.52 → 6.38 → 59.08 mm (negatif yok, hızla artıyor)",
+      "gecti": true
+    },
+    {
+      "modul": "hasar",
+      "baslik": "Bina Hasarı — Şiddet Sıralama Testi",
+      "senaryo": "Düşük deprem/hasar → Orta → Yüksek deprem ve eleman hasarı",
+      "sonuc": "Hasarsız (0) → Orta (2) → Yıkık (4)",
+      "gecti": true
+    },
+    {
+      "modul": "zemin",
+      "baslik": "Sıvılaşma — Riskli vs Güvenli Kum Testi",
+      "senaryo": "Gevşek kum (N1,60=6, PGA=0.40g) vs Sıkı kum (N1,60=45, PGA=0.20g)",
+      "sonuc": "Gevşek: Risk var (1) · Sıkı: Beklenmiyor (0)",
+      "gecti": true
+    },
+    {
+      "modul": "beton",
+      "baslik": "Beton Dayanımı — Yaş Gelişim Testi",
+      "senaryo": "Aynı karışım için 3 → 7 → 28 → 90 → 365 gün",
+      "sonuc": "28.5 → 37.3 → 50.2 → 57.9 → 62.4 MPa (monotonik artış)",
+      "gecti": true
+    }
+  ]
+}
