@@ -24,10 +24,10 @@ from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
 # ============================================================================
 PARAMETRELER = {
     "lojistik": {"C": 1.0, "class_weight": None, "max_iter": 1000},
+    "lojistik_agirlikli": {"C": 1.0, "class_weight": {0: 1.0, 1: 2.0}, "max_iter": 1000},
     "lojistik_dengeli": {"C": 1.0, "class_weight": "balanced", "max_iter": 1000},
-    "rastgele_orman": {"n_estimators": 250, "max_depth": 8, "min_samples_leaf": 2, "max_features": "sqrt", "class_weight": None},
-    "rastgele_orman_dengeli": {"n_estimators": 250, "max_depth": 8, "min_samples_leaf": 2, "max_features": "sqrt", "class_weight": "balanced"},
-    "gradient_boosting": {"n_estimators": 150, "learning_rate": 0.05, "max_depth": 3, "subsample": 0.8},
+    "rastgele_orman_dengeli": {"n_estimators": 250, "max_depth": 6, "min_samples_leaf": 4, "max_features": "sqrt", "class_weight": "balanced"},
+    "gradient_boosting": {"n_estimators": 100, "learning_rate": 0.05, "max_depth": 2, "subsample": 0.8, "min_samples_leaf": 5},
 }
 
 MODUL = "zemin"
@@ -44,8 +44,8 @@ on_isleme = ColumnTransformer([
 # 2) Aday modeller
 adaylar = {
     "Lojistik regresyon": Pipeline([("on", on_isleme), ("model", LogisticRegression(**PARAMETRELER["lojistik"], random_state=0))]),
+    "Lojistik regresyon (ağırlıklı)": Pipeline([("on", on_isleme), ("model", LogisticRegression(**PARAMETRELER["lojistik_agirlikli"], random_state=0))]),
     "Lojistik regresyon (dengeli)": Pipeline([("on", on_isleme), ("model", LogisticRegression(**PARAMETRELER["lojistik_dengeli"], random_state=0))]),
-    "Rastgele orman": Pipeline([("on", on_isleme), ("model", RandomForestClassifier(**PARAMETRELER["rastgele_orman"], random_state=0))]),
     "Rastgele orman (dengeli)": Pipeline([("on", on_isleme), ("model", RandomForestClassifier(**PARAMETRELER["rastgele_orman_dengeli"], random_state=0))]),
     "Gradient Boosting": Pipeline([("on", on_isleme), ("model", GradientBoostingClassifier(**PARAMETRELER["gradient_boosting"], random_state=0))]),
 }
@@ -57,9 +57,9 @@ for ad, model in adaylar.items():
     print(f"--- {ad} ---")
     sonuclar[ad] = cv_olc(MODUL, model, X, y, gruplar)
 
-# 3) Hem doğruluk (accuracy) hem pozitif sınıf duyarlılığı (recall_pozitif) yüksek olan adayı seç.
-#    Öncelik: recall_pozitif >= 0.75 şartını sağlayanlar arasından en yüksek accuracy.
-uygun = [a for a, s in sonuclar.items() if s["recall_pozitif"] >= 0.75]
+# 3) Sıvılaşma riskini kaçırmamak için recall_pozitif >= 0.85 şartını sağlayanlar
+#    arasından en yüksek doğruluk (accuracy) değerine sahip adayı seç.
+uygun = [a for a, s in sonuclar.items() if s["recall_pozitif"] >= 0.85]
 secilen = max(uygun or list(sonuclar), key=lambda a: (sonuclar[a]["accuracy"], sonuclar[a]["recall_pozitif"]))
 print(f"\nSeçilen model: {secilen} (accuracy = {sonuclar[secilen]['accuracy']:.4f}, recall = {sonuclar[secilen]['recall_pozitif']:.4f})")
 model = adaylar[secilen].fit(X, y)

@@ -92,8 +92,8 @@
     "4": "Yıkık"
   },
   "cv": {
-    "accuracy": 0.85,
-    "bir_sinif_dogrulugu": 1.0
+    "accuracy": 0.855,
+    "bir_sinif_dogrulugu": 0.9975
   },
   "taban": {
     "accuracy": 0.38,
@@ -104,12 +104,13 @@
     "on_isleme": "OneHotEncoder + StandardScaler",
     "cv": "StratifiedKFold(5, shuffle=True, random_state=42)",
     "lojistik": {
-      "C": 1.0,
+      "C": 5.0,
       "class_weight": null,
       "max_iter": 1000
     },
     "rastgele_orman": {
-      "n_estimators": 200,
+      "n_estimators": 300,
+      "criterion": "entropy",
       "max_depth": 10,
       "min_samples_leaf": 2,
       "max_features": "sqrt",
@@ -118,8 +119,9 @@
     "gradient_boosting": {
       "n_estimators": 150,
       "learning_rate": 0.05,
-      "max_depth": 3,
-      "subsample": 0.8
+      "max_depth": 2,
+      "subsample": 0.8,
+      "min_samples_leaf": 5
     }
   },
   "n_egitim": 400,
@@ -133,5 +135,5 @@
   "sklearn_versiyonu": "1.6.1",
   "pandas_versiyonu": "2.2.3",
   "python_versiyonu": "3.12.10",
-  "tarih": "2026-12-22"
+  "tarih": "2026-12-24"
 }

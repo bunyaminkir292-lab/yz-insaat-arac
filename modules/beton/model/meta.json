@@ -73,45 +73,47 @@
   ],
   "siniflar": null,
   "cv": {
-    "mae": 3.7696035584723493,
-    "rmse": 4.801043036786558,
-    "r2": 0.9208567113068877
+    "mae": 2.66086383373509,
+    "rmse": 3.3837477438128607,
+    "r2": 0.9606867585950036
   },
   "taban": {
     "mae": 14.358022968750001,
     "rmse": 17.21777899044101,
     "r2": -0.017881339142749697
   },
-  "algoritma": "Gradient Boosting",
+  "algoritma": "Log girdi + Polinom(d=2) + Ridge",
   "parametreler": {
-    "on_isleme": "StandardScaler",
+    "on_isleme": "log1p + StandardScaler",
     "hedef_olceklendirme": "yok",
     "cv": "KFold(5, shuffle=True, random_state=42)",
     "ridge": {
       "alpha": 1.0
     },
+    "log_polinom_ridge": {
+      "degree": 2,
+      "alpha": 1.0
+    },
     "rastgele_orman": {
       "n_estimators": 250,
-      "max_depth": 14,
-      "min_samples_leaf": 2,
+      "max_depth": 12,
+      "min_samples_leaf": 3,
       "max_features": 1.0
     },
     "gradient_boosting": {
-      "n_estimators": 250,
+      "n_estimators": 300,
       "learning_rate": 0.05,
-      "max_depth": 4,
-      "subsample": 0.85,
-      "min_samples_leaf": 3
+      "max_depth": 3,
+      "subsample": 0.8,
+      "min_samples_leaf": 4
     },
     "mlp": {
       "hidden_layer_sizes": [
-        16,
-        8
+        12
       ],
-      "alpha": 0.01,
-      "learning_rate_init": 0.01,
+      "solver": "lbfgs",
+      "alpha": 0.5,
       "max_iter": 2000,
-      "early_stopping": true,
       "random_state": 0
     }
   },
@@ -126,5 +128,5 @@
   "sklearn_versiyonu": "1.6.1",
   "pandas_versiyonu": "2.2.3",
   "python_versiyonu": "3.12.10",
-  "tarih": "2026-12-22"
+  "tarih": "2026-12-24"
 }

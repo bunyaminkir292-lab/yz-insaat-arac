@@ -16,7 +16,7 @@ from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
 
@@ -25,8 +25,9 @@ from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
 # ============================================================================
 PARAMETRELER = {
     "ridge": {"alpha": 1.0},
+    "log_ridge": {"alpha": 0.1},
     "rastgele_orman": {"n_estimators": 200, "max_depth": 12, "min_samples_leaf": 2, "max_features": 1.0},
-    "gradient_boosting": {"n_estimators": 200, "learning_rate": 0.05, "max_depth": 3, "subsample": 0.8, "min_samples_leaf": 3},
+    "gradient_boosting": {"n_estimators": 200, "learning_rate": 0.05, "max_depth": 2, "subsample": 0.8, "min_samples_leaf": 5},
     "log_hedef_dene": True,  # Hedefin logaritmasını alan adaylar da denensin mi?
 }
 
@@ -39,6 +40,13 @@ sayi = X.select_dtypes(include="number").columns.tolist()
 on_isleme = ColumnTransformer([
     ("kategori", OneHotEncoder(handle_unknown="ignore"), kategori),
     ("sayi", StandardScaler(), sayi),
+])
+on_isleme_log = ColumnTransformer([
+    ("kategori", OneHotEncoder(handle_unknown="ignore"), kategori),
+    ("sayi", Pipeline([
+        ("log", FunctionTransformer(np.log1p)),
+        ("olcek", StandardScaler()),
+    ]), sayi),
 ])
 
 # 2) Aday modeller
@@ -55,6 +63,10 @@ if PARAMETRELER["log_hedef_dene"]:
     )
     adaylar["Ridge + log hedef"] = TransformedTargetRegressor(
         regressor=Pipeline([("on", on_isleme), ("model", Ridge(**PARAMETRELER["ridge"]))]),
+        func=np.log, inverse_func=np.exp,
+    )
+    adaylar["Log girdi + Ridge + log hedef"] = TransformedTargetRegressor(
+        regressor=Pipeline([("on", on_isleme_log), ("model", Ridge(**PARAMETRELER["log_ridge"]))]),
         func=np.log, inverse_func=np.exp,
     )
     adaylar["Gradient Boosting + log hedef"] = TransformedTargetRegressor(
@@ -74,12 +86,13 @@ secilen = max(sonuclar, key=lambda a: sonuclar[a]["r2"])
 print(f"\nSeçilen model: {secilen} (CV R² = {sonuclar[secilen]['r2']:.4f})")
 model = adaylar[secilen].fit(X, y)
 
+on_isleme_bilgi = "OneHotEncoder + log1p + StandardScaler" if "Log girdi" in secilen else "OneHotEncoder + StandardScaler"
 model_kaydet(
     MODUL, model, X, y, cv=sonuclar[secilen], taban=taban,
     algoritma=secilen,
     parametreler={
-        "on_isleme": "OneHotEncoder + StandardScaler",
-        "hedef_donusumu": "log" if "log" in secilen else "yok",
+        "on_isleme": on_isleme_bilgi,
+        "hedef_donusumu": "log" if "log hedef" in secilen else "yok",
         "cv": "KFold(5, shuffle=True, random_state=42)",
         **PARAMETRELER,
     },

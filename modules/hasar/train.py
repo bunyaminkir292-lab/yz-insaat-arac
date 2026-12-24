@@ -23,9 +23,16 @@ from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
 # PARAMETRELER — değiştirilebilir tüm ayarlar burada toplanmıştır.
 # ============================================================================
 PARAMETRELER = {
-    "lojistik": {"C": 1.0, "class_weight": None, "max_iter": 1000},
-    "rastgele_orman": {"n_estimators": 200, "max_depth": 10, "min_samples_leaf": 2, "max_features": "sqrt", "class_weight": None},
-    "gradient_boosting": {"n_estimators": 150, "learning_rate": 0.05, "max_depth": 3, "subsample": 0.8},
+    "lojistik": {"C": 5.0, "class_weight": None, "max_iter": 1000},
+    "rastgele_orman": {
+        "n_estimators": 300,
+        "criterion": "entropy",
+        "max_depth": 10,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": None,
+    },
+    "gradient_boosting": {"n_estimators": 150, "learning_rate": 0.05, "max_depth": 2, "subsample": 0.8, "min_samples_leaf": 5},
 }
 
 MODUL = "hasar"

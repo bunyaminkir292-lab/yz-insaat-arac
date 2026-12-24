@@ -59,22 +59,25 @@
   ],
   "siniflar": null,
   "cv": {
-    "mae": 12092558.713575905,
-    "rmse": 17192456.67339237,
-    "r2": 0.938299212056084
+    "mae": 10795121.41863746,
+    "rmse": 15733945.954696178,
+    "r2": 0.948323851070415
   },
   "taban": {
     "mae": 57110867.1875,
     "rmse": 69315398.46082145,
     "r2": -0.0029384500270133174
   },
-  "algoritma": "Gradient Boosting + log hedef",
+  "algoritma": "Log girdi + Ridge + log hedef",
   "parametreler": {
-    "on_isleme": "OneHotEncoder + StandardScaler",
+    "on_isleme": "OneHotEncoder + log1p + StandardScaler",
     "hedef_donusumu": "log",
     "cv": "KFold(5, shuffle=True, random_state=42)",
     "ridge": {
       "alpha": 1.0
+    },
+    "log_ridge": {
+      "alpha": 0.1
     },
     "rastgele_orman": {
       "n_estimators": 200,
@@ -85,9 +88,9 @@
     "gradient_boosting": {
       "n_estimators": 200,
       "learning_rate": 0.05,
-      "max_depth": 3,
+      "max_depth": 2,
       "subsample": 0.8,
-      "min_samples_leaf": 3
+      "min_samples_leaf": 5
     },
     "log_hedef_dene": true
   },
@@ -102,5 +105,5 @@
   "sklearn_versiyonu": "1.6.1",
   "pandas_versiyonu": "2.2.3",
   "python_versiyonu": "3.12.10",
-  "tarih": "2026-12-22"
+  "tarih": "2026-12-24"
 }

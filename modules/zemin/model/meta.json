@@ -60,16 +60,16 @@
     "1": "Sıvılaşma riski var"
   },
   "cv": {
-    "accuracy": 0.8947368421052632,
-    "recall_pozitif": 0.8023255813953488,
-    "precision_pozitif": 0.8414634146341463
+    "accuracy": 0.8807017543859649,
+    "recall_pozitif": 0.8837209302325582,
+    "precision_pozitif": 0.76
   },
   "taban": {
     "accuracy": 0.6982456140350877,
     "recall_pozitif": 0.0,
     "precision_pozitif": 0.0
   },
-  "algoritma": "Gradient Boosting",
+  "algoritma": "Lojistik regresyon (ağırlıklı)",
   "parametreler": {
     "on_isleme": "OneHotEncoder + StandardScaler",
     "cv": "GroupKFold(5) - sondaj_no",
@@ -78,30 +78,32 @@
       "class_weight": null,
       "max_iter": 1000
     },
+    "lojistik_agirlikli": {
+      "C": 1.0,
+      "class_weight": {
+        "0": 1.0,
+        "1": 2.0
+      },
+      "max_iter": 1000
+    },
     "lojistik_dengeli": {
       "C": 1.0,
       "class_weight": "balanced",
       "max_iter": 1000
     },
-    "rastgele_orman": {
-      "n_estimators": 250,
-      "max_depth": 8,
-      "min_samples_leaf": 2,
-      "max_features": "sqrt",
-      "class_weight": null
-    },
     "rastgele_orman_dengeli": {
       "n_estimators": 250,
-      "max_depth": 8,
-      "min_samples_leaf": 2,
+      "max_depth": 6,
+      "min_samples_leaf": 4,
       "max_features": "sqrt",
       "class_weight": "balanced"
     },
     "gradient_boosting": {
-      "n_estimators": 150,
+      "n_estimators": 100,
       "learning_rate": 0.05,
-      "max_depth": 3,
-      "subsample": 0.8
+      "max_depth": 2,
+      "subsample": 0.8,
+      "min_samples_leaf": 5
     }
   },
   "n_egitim": 285,
@@ -115,5 +117,5 @@
   "sklearn_versiyonu": "1.6.1",
   "pandas_versiyonu": "2.2.3",
   "python_versiyonu": "3.12.10",
-  "tarih": "2026-12-22"
+  "tarih": "2026-12-24"
 }
